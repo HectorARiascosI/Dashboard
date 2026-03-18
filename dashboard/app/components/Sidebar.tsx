@@ -31,21 +31,23 @@ function NavGroup({ items }: { items: NavItem[] }) {
     <div
       style={{
         backgroundColor: "white",
-        borderRadius: 24,
-        padding: "8px 0",
+        borderRadius: 28,
+        paddingTop: 10,
+        paddingBottom: 10,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 4,
-        boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
+        gap: 2,
+        boxShadow: "0 2px 8px rgba(0,0,0,0.07)",
+        width: 64,
       }}
     >
       {items.map(({ icon: Icon, active }, i) => (
         <button
           key={i}
           style={{
-            width: 48,
-            height: 48,
+            width: 44,
+            height: 44,
             borderRadius: 14,
             border: "none",
             cursor: "pointer",
@@ -53,11 +55,11 @@ function NavGroup({ items }: { items: NavItem[] }) {
             alignItems: "center",
             justifyContent: "center",
             backgroundColor: active ? "#1a5c45" : "transparent",
-            color: active ? "white" : "#9ca3af",
+            color: active ? "white" : "#b0b8c1",
             transition: "all 0.15s",
           }}
         >
-          <Icon size={20} strokeWidth={1.8} />
+          <Icon size={19} strokeWidth={1.7} />
         </button>
       ))}
     </div>
@@ -73,7 +75,7 @@ export default function Sidebar() {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 12,
+        gap: 10,
         paddingTop: 16,
         paddingBottom: 16,
         flexShrink: 0,
