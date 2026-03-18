@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --green-primary: #1a5c45;
+  --green-light: #c8e6d4;
+  --bg-page: #e8ebe8;
+  --font-inter: "Inter", sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
