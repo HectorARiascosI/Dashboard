@@ -18,7 +18,6 @@ export default function Home() {
         fontFamily: "var(--font-inter), Inter, sans-serif",
       }}
     >
-      {/* Outer flex: sidebar + content */}
       <div
         style={{
           display: "flex",
@@ -57,7 +56,6 @@ export default function Home() {
               Welcome Back,{" "}
               <span style={{ fontWeight: 300, color: "#9ca3af" }}>Sujon</span>
             </h1>
-
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <button
                 style={{
@@ -104,30 +102,55 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 3-column grid */}
+          {/*
+           * LAYOUT:
+           *  ┌──────────────┬──────────────────────┬──────────────┐
+           *  │ PaymentGoal  │   EngagementChart     │ TotalBalance │
+           *  │              │                       │              │
+           *  ├──────────────┴──────────────────────┤ Credit+Pay   │
+           *  │       PaymentHistoryTable (span 2)   │              │
+           *  └─────────────────────────────────────┴──────────────┘
+           *
+           * Achieved with a 3-col grid where:
+           *  - Row 1: col1=PaymentGoal, col2=Chart, col3=TotalBalance (row-span 2)
+           *  - Row 2: col1+col2=PaymentHistory (grid-column 1/3), col3=CreditAndPayments
+           */}
           <div
             style={{
               display: "grid",
               gridTemplateColumns: "1fr 2fr 1fr",
+              gridTemplateRows: "auto auto",
               gap: 16,
               alignItems: "start",
             }}
           >
-            {/* Column 1 */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {/* Row 1, Col 1 — Payment Goal */}
+            <div style={{ gridColumn: "1", gridRow: "1" }}>
               <PaymentGoalCard />
             </div>
 
-            {/* Column 2 */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {/* Row 1, Col 2 — Engagement Chart */}
+            <div style={{ gridColumn: "2", gridRow: "1" }}>
               <EngagementChart />
-              <PaymentHistoryTable />
             </div>
 
-            {/* Column 3 */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {/* Col 3, spans both rows — Total Balance + Credit card */}
+            <div
+              style={{
+                gridColumn: "3",
+                gridRow: "1 / 3",
+                display: "flex",
+                flexDirection: "column",
+                gap: 16,
+              }}
+            >
               <TotalBalanceCard />
               <CreditAndPaymentsCard />
+            </div>
+
+            {/* Row 2, Col 1+2 — Payment History spans both left columns */}
+            <div style={{ gridColumn: "1 / 3", gridRow: "2" }}>
+              <PaymentHistoryTable />
             </div>
           </div>
         </div>
